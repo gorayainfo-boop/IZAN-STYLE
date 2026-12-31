@@ -1,0 +1,18 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { JOURNAL } from "@/data/products";
+export function generateStaticParams() { return JOURNAL.map(a => ({ slug: a.slug })); }
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const a = JOURNAL.find(x => x.slug === slug);
+  if (!a) notFound();
+  return <>
+    <div style={{ height: 320, background: `linear-gradient(130deg,hsl(${a!.hue} 55% 36%),hsl(${(a!.hue+70)%360} 60% 14%))` }} />
+    <article className="article">
+      <p className="kicker">{a!.date} · Journal IZAN</p>
+      <h1 style={{ fontSize:"clamp(1.9rem,4.5vw,3rem)", textTransform:"none" }}>{a!.title}</h1>
+      {a!.body.map((p,i) => <p key={i}>{p}</p>)}
+      <p><Link className="btn btn-dark" href="/journal">← Volver al Journal</Link></p>
+    </article>
+  </>;
+}
