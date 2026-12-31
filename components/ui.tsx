@@ -13,19 +13,17 @@ export function SectionTitle({ kicker, title, href }: { kicker?: string; title: 
   return <Reveal><div className="section-head"><div>{kicker && <p className="kicker">{kicker}</p>}<h2>{title}</h2></div>
     {href && <Link className="view-all" href={href}>Ver todo →</Link>}</div></Reveal>;
 }
-/** Original generated artwork: layered gradients + garment silhouette, no copied photos. */
-export function ProductArt({ p, tall }: { p: Product; tall?: boolean }) {
-  const h = p.hue;
+/** Real product photo (free-licence Pexels, verified brand-free).
+    variant 1 = tighter top crop, used as the hover / second gallery view. */
+export function ProductArt({ p, tall, variant = 0 }: { p: Product; tall?: boolean; variant?: number }) {
+  const src = variant === 1 ? p.imageAlt
+    : variant === 2 ? p.image + "&h=1125&fit=crop&crop=entropy"
+    : p.image;
   return (
-    <div className={`art ${tall ? "art-tall" : ""}`} style={{ background: `linear-gradient(150deg,hsl(${h} 45% 82%),hsl(${h} 55% 58%) 55%,hsl(${(h + 40) % 360} 60% 38%))` }} aria-hidden>
-      <div className="art-grain" />
-      <svg viewBox="0 0 200 200" className="art-svg">
-        <path d="M70 38 L38 58 L52 92 L68 84 L68 164 L132 164 L132 84 L148 92 L162 58 L130 38 Q100 56 70 38Z" fill={`hsl(${h} 35% 22%)`} opacity="0.92" />
-        <path d="M70 38 Q100 56 130 38 Q100 68 70 38Z" fill={`hsl(${h} 30% 14%)`} />
-        <rect x="68" y="148" width="64" height="6" fill="rgba(255,255,255,.35)" />
-        <circle cx="100" cy="105" r="17" fill="none" stroke="rgba(255,255,255,.75)" strokeWidth="3" />
-        <text x="100" y="111" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="Arial">IZ</text>
-      </svg>
+    <div className={`art ${tall ? "art-tall" : ""}`}
+      style={{ background: `linear-gradient(150deg,hsl(${p.hue} 45% 82%),hsl(${p.hue} 55% 58%))` }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="art-img" src={src} alt={p.name} loading="lazy" />
       {p.weight && <span className="art-weight">{p.weight}</span>}
     </div>
   );
@@ -39,7 +37,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
     <motion.article className="card" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} custom={i % 4} whileHover={{ y: -6 }}>
       <Link href={`/producto/${p.slug}`} className="card-media">
         <div className="card-art-a"><ProductArt p={p} /></div>
-        <div className="card-art-b"><ProductArt p={{ ...p, hue: (p.hue + 55) % 360 }} /></div>
+        <div className="card-art-b"><ProductArt p={p} variant={1} /></div>
         <span className="badge-stack">
           {stock === 0 ? <span className="badge badge-out">AGOTADO</span>
             : p.isNew ? <span className="badge badge-new">NUEVO</span>

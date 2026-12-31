@@ -1,4 +1,5 @@
 import { PageHero, Reveal } from "@/components/ui";
+import { px, SCENE } from "@/data/products";
 export const metadata = { title: "Showroom — IZAN" };
 export default function Page() {
   return <>
@@ -11,7 +12,9 @@ export default function Page() {
         <div className="line"><span>WhatsApp</span><b>+57 300 000 0000</b></div>
         <p style={{ color:"var(--muted)", marginTop:14 }}>Recoge tu pedido en tienda sin costo y prueba cambios de talla al instante.</p>
       </div></Reveal>
-      <Reveal i={1}><div className="banner" style={{ background:"linear-gradient(140deg,#14213d,#7a1030)", minHeight:320, display:"flex", flexDirection:"column", justifyContent:"center" }}>
+      <Reveal i={1}><div className="banner" style={{ minHeight:320, display:"flex", flexDirection:"column", justifyContent:"center" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="bg-img" src={px(SCENE.rack, 1200)} alt="IZAN Showroom" loading="lazy" />
         <h2>IZAN Showroom</h2><p>Probadores amplios, café de la casa y todo el catálogo en físico.</p></div></Reveal>
     </div></section>
   </>;

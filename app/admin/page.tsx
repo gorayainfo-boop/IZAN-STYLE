@@ -1,7 +1,8 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
 import { PageHero, ProductArt } from "@/components/ui";
-import { PRODUCTS, Product, formatCOP, CATEGORIES, Category } from "@/data/products";
+import { PRODUCTS, Product, formatCOP, CATEGORIES, Category, px } from "@/data/products";
+const CAT_IMG: Record<Category, number> = { camisetas: 6311251, hoodies: 15127546, pantalones: 13875996, jackets: 12738118, packs: 9594671 };
 import { useStore } from "@/lib/store";
 export default function Page() {
   const { orders } = useStore();
@@ -13,6 +14,7 @@ export default function Page() {
     if (!name.trim() || !price) return;
     save([{ id: "p" + Date.now(), slug: name.toLowerCase().replace(/[^a-z0-9]+/g,"-"), name, category: cat,
       price: +price, sizes: ["S","M","L","XL"], colors: ["Negro"], hue: Math.floor(Math.random()*360),
+      image: px(CAT_IMG[cat]), imageAlt: px(CAT_IMG[cat]) + "&h=1125&fit=crop&crop=top",
       rating: 5, reviews: 0, description: "Producto agregado desde el administrador.", isNew: true }, ...items]);
     setName(""); setPrice(""); };
   return <><PageHero title="Administrar tienda" sub="Panel del dueño: productos y pedidos (demo local, sin servidor)." hue={0} />

@@ -26,10 +26,10 @@ export function ProductView({ p }: { p: Product }) {
     <section className="wrap product-layout">
       <motion.div className="product-media" initial={{ opacity: 0, x: -36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7 }}>
         <motion.div className="zoom-wrap" key={view} initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .5 }} whileHover={{ scale: 1.06 }}>
-          <ProductArt p={{ ...p, hue: (p.hue + view * 45) % 360 }} tall /></motion.div>
+          <ProductArt p={p} tall variant={view} /></motion.div>
         <div className="thumbs">{[0, 1, 2].map((v) => (
           <button key={v} className={`thumb ${view === v ? "thumb-on" : ""}`} onClick={() => setView(v)} aria-label={`Vista ${v + 1}`}>
-            <ProductArt p={{ ...p, hue: (p.hue + v * 45) % 360 }} /></button>))}</div>
+            <ProductArt p={p} variant={v} /></button>))}</div>
       </motion.div>
       <motion.div initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, delay: .1 }}>
         <p className="kicker">{p.category} {p.tag ? `· ${p.tag}` : ""}</p>

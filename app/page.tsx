@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { PRODUCTS, byCategory, CATEGORIES, JOURNAL, FAQS } from "@/data/products";
+import { PRODUCTS, byCategory, CATEGORIES, JOURNAL, FAQS, SCENE, px } from "@/data/products";
 import { Reveal, SectionTitle, ProductGrid, Marquee } from "@/components/ui";
 import { FaqList } from "@/components/faq";
 import { RecentlyViewed, SaleBanner, SocialGallery, StatsBand, Testimonials } from "@/components/wow";
 
-const HUES = [220, 280, 32, 150, 345];
+const TILE_IMGS = [6311251, 15127546, 13875996, 12738118, 9594671];
 export default function Home() {
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
@@ -17,6 +17,8 @@ export default function Home() {
   const ofertas = PRODUCTS.filter((p) => p.compareAt).slice(0, 4);
   return <>
     <section className="hero" ref={heroRef}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="hero-img" src={px(SCENE.hero, 1600)} alt="Streetwear IZAN" />
       <div className="hero-blob" style={{ width: 460, height: 460, background: "#c8102e", top: -120, right: "8%" }} />
       <div className="hero-blob" style={{ width: 380, height: 380, background: "#3b5bff", bottom: -140, left: "4%", animationDelay: "1.4s" }} />
       <motion.div className="hero-inner" style={{ y }}>
@@ -39,11 +41,15 @@ export default function Home() {
     <Marquee items={["ENVÍO GRATIS DESDE $250.000", "20% OFF · IZAN20", "15 DÍAS PARA CAMBIOS", "PAGO CONTRA ENTREGA"]} />
 
     <section className="split">
-      <Link href="/categoria/hoodies" className="split-panel" style={{ background: "linear-gradient(140deg,#141a33,#3b2a6b 60%,#7a1030)" }}>
+      <Link href="/categoria/hoodies" className="split-panel">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="bg-img" src={px(SCENE.superior, 1200)} alt="Hoodies y camisetas IZAN" />
         <Reveal><p className="kicker">Parte de arriba</p><h2>SUPERIOR</h2>
         <p>Hoodies, camisetas y jackets heavyweight.</p><span className="btn btn-light">COMPRA AHORA</span></Reveal>
       </Link>
-      <Link href="/categoria/pantalones" className="split-panel" style={{ background: "linear-gradient(140deg,#0e2a22,#14532d 55%,#8a6d1d)" }}>
+      <Link href="/categoria/pantalones" className="split-panel">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="bg-img" src={px(SCENE.inferior, 1200)} alt="Pantalones IZAN" />
         <Reveal i={1}><p className="kicker">Parte de abajo</p><h2>INFERIOR</h2>
         <p>Pantalones wide leg, cargo y joggers.</p><span className="btn btn-light">COMPRA AHORA</span></Reveal>
       </Link>
@@ -52,8 +58,9 @@ export default function Home() {
     <section className="section wrap">
       <SectionTitle kicker="Explora" title="Categorías" />
       <div className="tiles">{CATEGORIES.map((c, i) => (
-        <Reveal key={c.slug} i={i}><Link className="tile" href={`/categoria/${c.slug}`}
-          style={{ background: `linear-gradient(150deg,hsl(${HUES[i]} 55% 30%),hsl(${(HUES[i] + 50) % 360} 60% 16%))` }}>
+        <Reveal key={c.slug} i={i}><Link className="tile" href={`/categoria/${c.slug}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bg-img" src={px(TILE_IMGS[i], 700)} alt={c.label} loading="lazy" />
           <span>{c.label} →</span></Link></Reveal>))}
       </div>
     </section>
@@ -70,11 +77,15 @@ export default function Home() {
       <Reveal><p style={{ maxWidth: 640, color: "var(--muted)", marginBottom: 26 }}>
         Confeccionados con telas de alto gramaje, pensados para acompañarte con estilo y comodidad.</p></Reveal>
       <div className="collections">
-        <Reveal><div className="collection-card" style={{ background: "linear-gradient(140deg,#1c2438,#42548c)" }}>
+        <Reveal><div className="collection-card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bg-img" src={px(SCENE.teeDark, 1100)} alt="Premium Edition 270 gramos" loading="lazy" />
           <p className="kicker">Premium Edition</p><h3>270 Gramos</h3>
           <p>Explora Premium Edition: el equilibrio perfecto entre caída y frescura.</p>
           <Link className="btn btn-light" href="/colecciones">Ver colección</Link></div></Reveal>
-        <Reveal i={1}><div className="collection-card" style={{ background: "linear-gradient(140deg,#2b1030,#7a1030)" }}>
+        <Reveal i={1}><div className="collection-card">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bg-img" src={px(SCENE.hoodieBack, 1100)} alt="Super Premium 310 gramos" loading="lazy" />
           <p className="kicker">Super Premium</p><h3>310 Gramos</h3>
           <p>Explora Super Premium: máxima estructura, sensación de lujo.</p>
           <Link className="btn btn-light" href="/colecciones">Ver colección</Link></div></Reveal>
@@ -88,7 +99,9 @@ export default function Home() {
 
     <StatsBand />
 
-    <section className="wrap" style={{ marginTop: 72 }}><Reveal><div className="banner" style={{ background: "linear-gradient(120deg,#0d1020,#4a1030)" }}>
+    <section className="wrap" style={{ marginTop: 72 }}><Reveal><div className="banner">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="bg-img" src={px(SCENE.rack, 1400)} alt="Showroom IZAN" loading="lazy" />
       <p className="kicker">Showroom</p><h2>Ven a probártelo</h2>
       <p>Visítanos, toca las telas y encuentra tu talla perfecta con atención personalizada.</p>
       <Link className="btn btn-light" href="/showroom">Cómo llegar</Link></div></Reveal></section>
@@ -106,9 +119,10 @@ export default function Home() {
 
     <section className="section wrap">
       <SectionTitle kicker="Inspiración" title="Lookbook" href="/lookbook" />
-      <div className="look-grid">{[["Noche urbana", 230], ["Día de skate", 25], ["Retro 1980", 345]].map(([t, h], i) => (
-        <Reveal key={t as string} i={i}><Link href="/lookbook" className="look"
-          style={{ background: `linear-gradient(160deg,hsl(${h} 55% 34%),hsl(${(Number(h) + 60) % 360} 60% 14%))` }}>
+      <div className="look-grid">{[["Noche urbana", SCENE.hero], ["Día de skate", SCENE.look2], ["Retro 1980", SCENE.look1]].map(([t, img], i) => (
+        <Reveal key={t as string} i={i}><Link href="/lookbook" className="look">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bg-img" src={px(img as number, 800)} alt={t as string} loading="lazy" />
           <b>{t}</b></Link></Reveal>))}
       </div>
     </section>
@@ -140,7 +154,8 @@ export default function Home() {
       <SectionTitle kicker="Historias y guías" title="Journal" href="/journal" />
       <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
         {JOURNAL.slice(0, 3).map((a, i) => <Reveal key={a.slug} i={i}><Link href={`/journal/${a.slug}`} className="journal-card">
-          <div style={{ height: 170, background: `linear-gradient(140deg,hsl(${a.hue} 55% 40%),hsl(${(a.hue + 60) % 360} 60% 18%))` }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={px(a.image, 800)} alt={a.title} loading="lazy" style={{ height: 170, width: "100%", objectFit: "cover", display: "block" }} />
           <div className="body"><time>{a.date}</time><h3>{a.title}</h3><p>{a.excerpt}</p></div></Link></Reveal>)}
       </div>
     </section>

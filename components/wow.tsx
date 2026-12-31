@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { PRODUCTS, formatCOP } from "@/data/products";
+import { PRODUCTS, formatCOP, px } from "@/data/products";
 import { productOf, stockOf, useStore } from "@/lib/store";
 import { ProductArt, ProductGrid, Reveal, SectionTitle } from "./ui";
 
@@ -161,12 +161,13 @@ export function Testimonials() {
 
 /* ---------- Instagram-style gallery (original gradient art) ---------- */
 export function SocialGallery() {
-  const hues = [220, 345, 32, 150, 280, 0];
+  const shots = [27960326, 6311623, 2585828, 7763201, 18632573, 13085467];
   return <section className="section wrap" style={{ paddingTop: 0 }}>
     <SectionTitle kicker="@izan.streetwear" title="En la calle" />
-    <div className="ig-grid">{hues.map((h, i) => (
-      <Reveal key={h} i={i % 3}><div className="ig-tile"
-        style={{ background: `linear-gradient(155deg,hsl(${h} 55% 42%),hsl(${(h + 70) % 360} 60% 16%))` }}>
+    <div className="ig-grid">{shots.map((id, i) => (
+      <Reveal key={id} i={i % 3}><div className="ig-tile">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="bg-img" src={px(id, 600)} alt="Look IZAN en la calle" loading="lazy" />
         <span className="ig-mark">IZ</span>
         <span className="ig-hover">♥ {1200 + i * 347} · Ver look</span>
       </div></Reveal>))}
