@@ -59,7 +59,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
         <p className="price">{formatCOP(p.price)} {p.compareAt && <s>{formatCOP(p.compareAt)}</s>}</p>
         {stock === 0
           ? <button className="btn btn-ghost btn-block quick-add" onClick={() => setQuickView(p)}>Avísame</button>
-          : <button className="btn btn-dark btn-block quick-add" onClick={() => addToCart(p, p.sizes.includes("M") ? "M" : p.sizes[0])}>Agregar al carrito</button>}
+          : <button className="btn btn-dark btn-block quick-add" onClick={() => addToCart(p, p.sizes.includes("M") ? "M" : p.sizes[0])}>Agregar<span className="hide-sm">&nbsp;al carrito</span></button>}
       </div>
     </motion.article>
   );

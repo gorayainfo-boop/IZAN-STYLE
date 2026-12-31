@@ -53,10 +53,10 @@ export function Header() {
         <Link href="/journal" onClick={() => setMenu(false)} onMouseEnter={() => setMega(null)}>JOURNAL</Link>
       </nav>
       <div className="header-actions">
-        <button className="icon-btn" aria-label="Buscar" onClick={() => setSearch(!search)}>⌕</button>
-        <Link className="icon-btn hide-sm" aria-label="Cuenta" href="/cuenta">◉</Link>
-        <Link className="icon-btn" aria-label="Favoritos" href="/favoritos">♡{wishlist.length > 0 && <em>{wishlist.length}</em>}</Link>
-        <button className="icon-btn" aria-label="Carrito" onClick={() => setCartOpen(true)}>🛒
+        <button className="icon-btn" aria-label="Buscar" onClick={() => setSearch(!search)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+        <Link className="icon-btn hide-sm" aria-label="Cuenta" href="/cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></Link>
+        <Link className="icon-btn" aria-label="Favoritos" href="/favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M12 20.5 4.7 13.2a4.9 4.9 0 0 1 7-6.9l.3.3.3-.3a4.9 4.9 0 0 1 7 6.9Z"/></svg>{wishlist.length > 0 && <em>{wishlist.length}</em>}</Link>
+        <button className="icon-btn" aria-label="Carrito" onClick={() => setCartOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
           <AnimatePresence>{cartCount > 0 && (
             <motion.em key={cartCount} initial={{ scale: .4 }} animate={{ scale: [1.5, 1] }} exit={{ scale: 0 }}>{cartCount}</motion.em>)}
           </AnimatePresence></button>

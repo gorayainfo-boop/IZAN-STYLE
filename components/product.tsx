@@ -77,7 +77,7 @@ export function ProductView({ p }: { p: Product }) {
     <RecentlyViewed excludeId={p.id} />
     <div className="sticky-buy">
       <div><b>{p.name}</b><span>{formatCOP(p.price)} · Talla {size}</span></div>
-      <button className="btn btn-dark" disabled={stock === 0} style={stock === 0 ? { opacity: .45 } : undefined}
+      <button className="btn btn-light" disabled={stock === 0} style={stock === 0 ? { opacity: .45 } : undefined}
         onClick={() => addToCart(p, size, qty)}>{stock === 0 ? "Agotado" : "Agregar"}</button>
     </div>
     <section className="section wrap" style={{ paddingTop: 0 }}>

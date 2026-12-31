@@ -193,7 +193,7 @@ export function NewsletterPopup() {
   const { showToast } = useStore();
   useEffect(() => {
     if (sessionStorage.getItem("izan-popup")) return;
-    const t = setTimeout(() => setOpen(true), 9000);
+    const t = setTimeout(() => setOpen(true), 22000);
     return () => clearTimeout(t);
   }, []);
   const close = () => { setOpen(false); sessionStorage.setItem("izan-popup", "1"); };
@@ -238,7 +238,7 @@ export function SocialProof() {
       setIdx(i);
       timer = setTimeout(() => { setIdx(-1); timer = setTimeout(() => cycle((i + 1) % PROOF.length), 16000); }, 5200);
     };
-    timer = setTimeout(() => cycle(0), 14000);
+    timer = setTimeout(() => cycle(0), 30000);
     return () => { alive = false; clearTimeout(timer); };
   }, []);
   const item = idx >= 0 ? PROOF[idx] : null;
