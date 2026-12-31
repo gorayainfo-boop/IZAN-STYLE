@@ -28,7 +28,7 @@ export function ShopView({ title, sub, items, hue = 220, initialQ = "", initialN
         {["S", "M", "L", "XL"].map((s) => <button key={s} className={`chip ${size === s ? "chip-on" : ""}`}
           onClick={() => setSize(size === s ? "" : s)}>{s}</button>)}
         <button className={`chip ${onlyNew ? "chip-on" : ""}`} onClick={() => setOnlyNew(!onlyNew)}>Solo nuevo</button>
-        <label style={{ textTransform: "none", letterSpacing: 0 }}>Hasta ${max.toLocaleString("es-CO")}
+        <label className="range-field" style={{ textTransform: "none", letterSpacing: 0 }}>Hasta ${max.toLocaleString("es-CO")}
           <input type="range" min={70000} max={400000} step={10000} value={max} onChange={(e) => setMax(+e.target.value)} style={{ padding: 0, border: "none" }} /></label>
       </div>
       <p style={{ color: "var(--muted)", marginBottom: 20 }}>{list.length} productos</p>

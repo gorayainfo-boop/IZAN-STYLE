@@ -56,7 +56,7 @@ export default function Page() {
       {cart.map(i => { const p = productOf(i.productId); return (
         <div className="line" key={i.productId+i.size}><span>{p.name} · {i.size} × {i.qty}</span><b>{formatCOP(p.price*i.qty)}</b></div>); })}
       <div className="field" style={{ marginTop:16 }}><label>Código de descuento</label>
-        <div style={{ display:"flex", gap:8 }}>
+        <div className="promo-row">
           <input value={promo} onChange={e => setPromo(e.target.value)} placeholder="IZAN20" />
           <button type="button" className="btn btn-ghost" onClick={() => setApplied(promo.trim().toUpperCase() === "IZAN20")}>Aplicar</button>
         </div>

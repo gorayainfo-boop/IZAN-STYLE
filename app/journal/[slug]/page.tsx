@@ -8,7 +8,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!a) notFound();
   return <>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={px(a!.image, 1600)} alt={a!.title} style={{ height: 380, width: "100%", objectFit: "cover", display: "block" }} />
+    <img className="journal-hero-img" src={px(a!.image, 1600)} alt={a!.title} />
     <article className="article">
       <p className="kicker">{a!.date} · Journal IZAN</p>
       <h1 style={{ fontSize:"clamp(1.9rem,4.5vw,3rem)", textTransform:"none" }}>{a!.title}</h1>

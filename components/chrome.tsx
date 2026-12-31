@@ -54,7 +54,7 @@ export function Header() {
       </nav>
       <div className="header-actions">
         <button className="icon-btn" aria-label="Buscar" onClick={() => setSearch(!search)}>⌕</button>
-        <Link className="icon-btn" aria-label="Cuenta" href="/cuenta">◉</Link>
+        <Link className="icon-btn hide-sm" aria-label="Cuenta" href="/cuenta">◉</Link>
         <Link className="icon-btn" aria-label="Favoritos" href="/favoritos">♡{wishlist.length > 0 && <em>{wishlist.length}</em>}</Link>
         <button className="icon-btn" aria-label="Carrito" onClick={() => setCartOpen(true)}>🛒
           <AnimatePresence>{cartCount > 0 && (

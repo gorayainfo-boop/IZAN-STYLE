@@ -6,7 +6,7 @@ export default function Page() {
   const submit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
   return <><PageHero title="Contacto" sub="Te respondemos en menos de 24 horas hábiles." hue={210} />
   <section className="section wrap"><div className="two-col">
-    <Reveal>{sent ? <div className="panel" style={{ textAlign:"center", padding:56 }}>
+    <Reveal>{sent ? <div className="panel panel-center">
         <p style={{ fontSize:"2.6rem" }}>✓</p><h3>Mensaje enviado</h3>
         <p style={{ color:"var(--muted)" }}>Gracias por escribirnos. Te contactaremos muy pronto.</p></div>
       : <form className="panel" onSubmit={submit}><h3>Escríbenos</h3>

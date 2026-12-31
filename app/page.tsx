@@ -99,7 +99,7 @@ export default function Home() {
 
     <StatsBand />
 
-    <section className="wrap" style={{ marginTop: 72 }}><Reveal><div className="banner">
+    <section className="wrap banner-section"><Reveal><div className="banner">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="bg-img" src={px(SCENE.rack, 1400)} alt="Showroom IZAN" loading="lazy" />
       <p className="kicker">Showroom</p><h2>Ven a probártelo</h2>
@@ -152,7 +152,7 @@ export default function Home() {
 
     <section className="section wrap" style={{ paddingTop: 0 }}>
       <SectionTitle kicker="Historias y guías" title="Journal" href="/journal" />
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(min(260px,100%),1fr))" }}>
         {JOURNAL.slice(0, 3).map((a, i) => <Reveal key={a.slug} i={i}><Link href={`/journal/${a.slug}`} className="journal-card">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={px(a.image, 800)} alt={a.title} loading="lazy" style={{ height: 170, width: "100%", objectFit: "cover", display: "block" }} />

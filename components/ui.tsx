@@ -35,6 +35,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
   const stock = stockOf(p);
   return (
     <motion.article className="card" variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} custom={i % 4} whileHover={{ y: -6 }}>
+      <div className="card-media-wrap">
       <Link href={`/producto/${p.slug}`} className="card-media">
         <div className="card-art-a"><ProductArt p={p} /></div>
         <div className="card-art-b"><ProductArt p={p} variant={1} /></div>
@@ -48,6 +49,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
       </Link>
       <button className="quick-view-btn" onClick={() => setQuickView(p)}>👁 Vista rápida</button>
       <button className={`wish ${wished ? "wish-on" : ""}`} aria-label="Favorito" onClick={() => toggleWish(p.id)}>{wished ? "♥" : "♡"}</button>
+      </div>
       <div className="card-body">
         <p className="sizes">{p.sizes.join("  ")}</p>
         <Link href={`/producto/${p.slug}`}><h3>{p.name}</h3></Link>
