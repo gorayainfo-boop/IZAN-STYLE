@@ -2,9 +2,9 @@ import Link from "next/link";
 import { PageHero, Reveal } from "@/components/ui";
 import { px } from "@/data/products";
 export const metadata = { title: "Lookbook — IZAN" };
-const LOOKS: [string,string,number][] = [["Noche urbana","Hoodie oversize + cargo negro",27960326],["Día de skate","Camiseta boxy + bermuda denim",1707816],
-["Retro 1980","Track jacket + wide leg",15868727],["Minimal crema","Crewneck camel + sastre gris",18632573],
-["Verde botella","Hoodie premium + jogger",17896464],["Acid wash","Camiseta carbón + parachute arena",16264964]];
+const LOOKS: [string,string,string][] = [["Noche urbana","Hoodie oversize + cargo negro","/models/hoodie-black.jpg"],["Día de skate","Camiseta boxy + bermuda denim","/models/tee-white.jpg"],
+["Retro 1980","Track jacket + wide leg","/models/track-black.jpg"],["Minimal crema","Crewneck camel + sastre gris","/models/sweater-camel.jpg"],
+["Verde botella","Hoodie premium + jogger","/models/hoodie-green.jpg"],["Acid wash","Camiseta carbón + parachute arena","/models/tee-beige.jpg"]];
 export default function Page() {
   return <>
     <PageHero title="Lookbook" sub="Seis formas de llevar el heavyweight esta temporada." hue={230} />

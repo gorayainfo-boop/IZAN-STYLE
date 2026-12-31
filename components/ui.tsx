@@ -13,11 +13,11 @@ export function SectionTitle({ kicker, title, href }: { kicker?: string; title: 
   return <Reveal><div className="section-head"><div>{kicker && <p className="kicker">{kicker}</p>}<h2>{title}</h2></div>
     {href && <Link className="view-all" href={href}>Ver todo →</Link>}</div></Reveal>;
 }
-/** Real product photo (free-licence Pexels, verified brand-free).
-    variant 1 = tighter top crop, used as the hover / second gallery view. */
+/** Model photo (Goraya's face, public/models). Variants reuse the shot;
+    hover zoom is handled in CSS. */
 export function ProductArt({ p, tall, variant = 0 }: { p: Product; tall?: boolean; variant?: number }) {
   const src = variant === 1 ? p.imageAlt
-    : variant === 2 ? p.image + "&h=1125&fit=crop&crop=entropy"
+    : variant === 2 ? p.image
     : p.image;
   return (
     <div className={`art ${tall ? "art-tall" : ""}`}

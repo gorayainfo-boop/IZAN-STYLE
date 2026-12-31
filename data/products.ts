@@ -59,17 +59,17 @@ const rows: Row[] = [
   ["Pack Verano – Tank + Short", "packs", 145000, 185000, 25, "OFERTA", "200g"],
   ["Pack Denim – Chaqueta + Pantalón", "packs", 380000, 470000, 220, "PREMIUM", "13oz"],
 ];
-/* Real product photography: free-licence Pexels photos, visually verified
-   brand-free (no readable third-party logos). CDN URLs keep the repo text-only. */
-export const px = (id: number, w = 900) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
-/** Scene/editorial photos for hero, tiles, lookbook and banners (Pexels, verified). */
+/* Model photography: Goraya's own face (supplied reference), slim/smart build,
+   generated studio shots in public/models — same model across the whole store. */
+export const px = (id: number | string, w = 900) => typeof id === "string" ? id : `/models/tee-black.jpg`;
+export const M = (n: string) => `/models/${n}.jpg`;
+/** Scene/editorial photos for hero, tiles, lookbook and banners (same model). */
 export const SCENE = {
-  hero: 27960326, superior: 6311623, inferior: 30229874, rack: 5531551,
-  look1: 18632573, look2: 1707816, teeDark: 15779643, hoodieBack: 6311678,
-  hoodieJogger: 6311393, folded: 6461392,
+  hero: M("tee-black"), superior: M("hoodie-black"), inferior: M("sweatpants-grey"), rack: M("hoodie-cream"),
+  look1: M("track-black"), look2: M("tee-white"), teeDark: M("tee-black"), hoodieBack: M("hoodie-lilac"),
+  hoodieJogger: M("hoodie-black"), folded: M("tee-beige"),
 };
-const IMAGE_IDS = [2585828, 31492765, 6311251, 18398385, 6311490, 30789848, 9679926, 6599706, 16264964, 15127546, 13973995, 5825332, 8217410, 6749743, 7763201, 17896464, 35513557, 32564276, 13875996, 31188593, 33801521, 20775152, 11870164, 5365660, 7203747, 5543537, 12738118, 11567197, 6190324, 5592269, 18724604, 13085467, 10757625, 30185620, 5343288, 6311316, 6461392, 15868727, 934070, 9594671, 16157035, 31988320];
+const MODEL_IMAGES = ["tee-black", "tank-black", "tee-white", "tee-beige", "hoodie-zip-grey", "tee-olive", "hoodie-cream", "jeans-indigo", "tee-black", "hoodie-black", "sweater-camel", "hoodie-zip-grey", "hoodie-cream", "sweater-camel", "hoodie-lilac", "hoodie-green", "hoodie-cream", "sweatpants-grey", "tee-black", "hoodie-black", "jeans-indigo", "tank-black", "tee-beige", "tee-olive", "sweatpants-grey", "jeans-indigo", "track-black", "track-white", "puffer-cream", "hoodie-green", "jeans-indigo", "windbreaker-red", "puffer-cream", "track-white", "tee-black", "hoodie-zip-grey", "tee-white", "track-black", "hoodie-black", "hoodie-lilac", "tank-black", "jeans-indigo"];
 const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 export const PRODUCTS: Product[] = rows.map((r, i) => ({
   id: `p${i + 1}`, slug: slugify(r[0]), name: r[0], category: r[1], price: r[2],
@@ -77,7 +77,7 @@ export const PRODUCTS: Product[] = rows.map((r, i) => ({
   sizes: r[1] === "packs" ? ["M", "L", "XL"] : S,
   colors: ["Negro", "Blanco", "Gris"],
   rating: 4.4 + ((i * 7) % 6) / 10, reviews: 12 + ((i * 37) % 180),
-  image: px(IMAGE_IDS[i]), imageAlt: px(IMAGE_IDS[i], 900) + "&h=1125&fit=crop&crop=top",
+  image: M(MODEL_IMAGES[i]), imageAlt: M(MODEL_IMAGES[i]),
   isNew: r[5] === "LO NUEVO" || i < 6, bestSeller: r[5] === "BEST SELLER" || i % 9 === 0,
   description: "Confeccionado con telas de alto gramaje, pensado para acompañarte con estilo y comodidad todo el día. Corte relajado, costuras reforzadas y acabado premium que se siente desde el primer uso.",
 }));
@@ -85,10 +85,10 @@ export const formatCOP = (n: number) => "$" + n.toLocaleString("es-CO");
 export const byCategory = (c: Category) => PRODUCTS.filter((p) => p.category === c);
 export const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s);
 export const JOURNAL = [
-  { slug: "como-combinar-hoodie-oversize", image: 6311393, title: "Cómo combinar un hoodie oversize sin verte descuidado", date: "12 dic 2026", hue: 220, excerpt: "Tres fórmulas simples para que el oversize se vea intencional: proporciones, capas y calzado.", body: ["El secreto del oversize no es usar todo grande: es balancear. Si arriba llevas volumen, abajo busca una silueta recta o tapered que ordene el conjunto.", "Segunda fórmula: capas visibles. Una camiseta larga asomando bajo el hoodie crea profundidad y hace que el look se vea pensado, no improvisado.", "Y el calzado manda: sneakers limpios y de perfil bajo elevan cualquier hoodie. Evita zapatos demasiado chunky si el pantalón ya es wide leg."] },
-  { slug: "gramaje-telas-guia", image: 5343288, title: "270g vs 310g: qué significa el gramaje de tu camiseta", date: "28 nov 2026", hue: 32, excerpt: "El peso de la tela define caída, durabilidad y sensación. Te explicamos cómo elegir.", body: ["El gramaje mide cuántos gramos pesa un metro cuadrado de tela. Una camiseta común ronda los 160g; nuestras líneas Heavy parten de 270g.", "A mayor gramaje, mejor caída y menos transparencia, pero también más calor. Para clima templado, 270g es el punto dulce; para noches frías, 310g.", "Además, las telas pesadas resisten mejor los lavados: mantienen la forma del cuello y no se deforman con el uso diario."] },
-  { slug: "track-jacket-1980-historia", image: 12738118, title: "Track jacket 1980: el regreso de un clásico", date: "15 nov 2026", hue: 345, excerpt: "De las pistas de atletismo a la calle: por qué esta silueta volvió para quedarse.", body: ["La track jacket nació en el deporte de los años setenta y explotó en los ochenta con franjas, cuellos altos y cierres metálicos.", "Hoy vuelve porque combina con todo: denim, joggers o incluso sastrería relajada. Es la capa ligera perfecta entre estaciones.", "Nuestra versión 1980 respeta la silueta original y suma tela técnica de 320g con acabado mate premium."] },
-  { slug: "cuida-tu-ropa-heavyweight", image: 6461392, title: "Cuida tu ropa heavyweight: guía de lavado", date: "2 nov 2026", hue: 150, excerpt: "Agua fría, del revés y sin secadora: así tus prendas pesadas duran años.", body: ["Lava siempre del revés con agua fría y ciclo suave. El calor es el enemigo número uno de las fibras de algodón pesado.", "Seca a la sombra colgando de los hombros para cuidar la forma. La secadora encoge y endurece la tela.", "Si planchas, hazlo a temperatura media y nunca directamente sobre estampados o bordados."] },
+  { slug: "como-combinar-hoodie-oversize", image: "/models/hoodie-black.jpg", title: "Cómo combinar un hoodie oversize sin verte descuidado", date: "12 dic 2026", hue: 220, excerpt: "Tres fórmulas simples para que el oversize se vea intencional: proporciones, capas y calzado.", body: ["El secreto del oversize no es usar todo grande: es balancear. Si arriba llevas volumen, abajo busca una silueta recta o tapered que ordene el conjunto.", "Segunda fórmula: capas visibles. Una camiseta larga asomando bajo el hoodie crea profundidad y hace que el look se vea pensado, no improvisado.", "Y el calzado manda: sneakers limpios y de perfil bajo elevan cualquier hoodie. Evita zapatos demasiado chunky si el pantalón ya es wide leg."] },
+  { slug: "gramaje-telas-guia", image: "/models/tee-white.jpg", title: "270g vs 310g: qué significa el gramaje de tu camiseta", date: "28 nov 2026", hue: 32, excerpt: "El peso de la tela define caída, durabilidad y sensación. Te explicamos cómo elegir.", body: ["El gramaje mide cuántos gramos pesa un metro cuadrado de tela. Una camiseta común ronda los 160g; nuestras líneas Heavy parten de 270g.", "A mayor gramaje, mejor caída y menos transparencia, pero también más calor. Para clima templado, 270g es el punto dulce; para noches frías, 310g.", "Además, las telas pesadas resisten mejor los lavados: mantienen la forma del cuello y no se deforman con el uso diario."] },
+  { slug: "track-jacket-1980-historia", image: "/models/track-black.jpg", title: "Track jacket 1980: el regreso de un clásico", date: "15 nov 2026", hue: 345, excerpt: "De las pistas de atletismo a la calle: por qué esta silueta volvió para quedarse.", body: ["La track jacket nació en el deporte de los años setenta y explotó en los ochenta con franjas, cuellos altos y cierres metálicos.", "Hoy vuelve porque combina con todo: denim, joggers o incluso sastrería relajada. Es la capa ligera perfecta entre estaciones.", "Nuestra versión 1980 respeta la silueta original y suma tela técnica de 320g con acabado mate premium."] },
+  { slug: "cuida-tu-ropa-heavyweight", image: "/models/hoodie-cream.jpg", title: "Cuida tu ropa heavyweight: guía de lavado", date: "2 nov 2026", hue: 150, excerpt: "Agua fría, del revés y sin secadora: así tus prendas pesadas duran años.", body: ["Lava siempre del revés con agua fría y ciclo suave. El calor es el enemigo número uno de las fibras de algodón pesado.", "Seca a la sombra colgando de los hombros para cuidar la forma. La secadora encoge y endurece la tela.", "Si planchas, hazlo a temperatura media y nunca directamente sobre estampados o bordados."] },
 ];
 export const FAQS = [
   ["¿Cuánto tarda el envío?", "Despachamos en 24-48 horas hábiles. La entrega toma de 2 a 5 días hábiles según tu ciudad. Envío gratis en compras desde $250.000."],

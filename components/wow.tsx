@@ -161,7 +161,7 @@ export function Testimonials() {
 
 /* ---------- Instagram-style gallery (original gradient art) ---------- */
 export function SocialGallery() {
-  const shots = [27960326, 6311623, 2585828, 7763201, 18632573, 13085467];
+  const shots = ["/models/tee-black.jpg", "/models/hoodie-lilac.jpg", "/models/track-white.jpg", "/models/puffer-cream.jpg", "/models/tee-olive.jpg", "/models/windbreaker-red.jpg"];
   return <section className="section wrap" style={{ paddingTop: 0 }}>
     <SectionTitle kicker="@izan.streetwear" title="En la calle" />
     <div className="ig-grid">{shots.map((id, i) => (

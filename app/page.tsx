@@ -7,7 +7,7 @@ import { Reveal, SectionTitle, ProductGrid, Marquee } from "@/components/ui";
 import { FaqList } from "@/components/faq";
 import { RecentlyViewed, SaleBanner, SocialGallery, StatsBand, Testimonials } from "@/components/wow";
 
-const TILE_IMGS = [6311251, 15127546, 13875996, 12738118, 9594671];
+const TILE_IMGS = ["/models/tee-black.jpg", "/models/hoodie-black.jpg", "/models/sweatpants-grey.jpg", "/models/track-black.jpg", "/models/tee-white.jpg"];
 export default function Home() {
   const heroRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
@@ -122,7 +122,7 @@ export default function Home() {
       <div className="look-grid">{[["Noche urbana", SCENE.hero], ["Día de skate", SCENE.look2], ["Retro 1980", SCENE.look1]].map(([t, img], i) => (
         <Reveal key={t as string} i={i}><Link href="/lookbook" className="look">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg-img" src={px(img as number, 800)} alt={t as string} loading="lazy" />
+          <img className="bg-img" src={px(img as string, 800)} alt={t as string} loading="lazy" />
           <b>{t}</b></Link></Reveal>))}
       </div>
     </section>
