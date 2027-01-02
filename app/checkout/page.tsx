@@ -20,7 +20,13 @@ export default function Page() {
       name: String(fd.get("nombre") || ""), status: "En preparación" });
     clearCart(); setDone(id);
   };
-  if (done) return <section className="section wrap" style={{ maxWidth: 680, textAlign:"center" }}>
+  if (done) return <section className="section wrap checkout-done" style={{ maxWidth: 680, textAlign:"center" }}>
+    <div className="confetti" aria-hidden>{Array.from({ length: 42 }).map((_, i) => (
+      <motion.span key={i} initial={{ y: -30, x: 0, opacity: 1, rotate: 0 }}
+        animate={{ y: 420 + (i % 7) * 28, x: ((i * 53) % 340) - 170, opacity: 0, rotate: 260 + i * 17 }}
+        transition={{ duration: 2.4 + (i % 5) * .22, delay: (i % 9) * .07, ease: "easeOut" }}
+        style={{ left: `${8 + (i * 37) % 84}%`, background: ["#c8102e", "#111", "#ffb703", "#3b5bff", "#7ee2a0"][i % 5] }} />))}
+    </div>
     <motion.div initial={{ scale:.8, opacity:0 }} animate={{ scale:1, opacity:1 }} transition={{ type:"spring", damping:14 }}>
       <p style={{ fontSize:"4rem" }}>🎉</p><h1 style={{ fontSize:"2.4rem" }}>¡Pedido confirmado!</h1>
       <p style={{ margin:"16px 0", color:"var(--muted)" }}>Tu orden <b>{done}</b> quedó registrada. Te escribiremos con la guía de envío.
@@ -32,7 +38,11 @@ export default function Page() {
     <section className="section wrap"><div className="empty"><p>No hay productos en tu carrito.</p>
     <Link className="btn btn-dark" href="/tienda">Ir a la tienda</Link></div></section></>;
   return <><PageHero title="Checkout" sub="Pago seguro · Sin cargos reales en esta demo." hue={0} />
-  <section className="section wrap"><form onSubmit={submit}><div className="two-col">
+  <section className="section wrap">
+    <ol className="checkout-steps" aria-label="Progreso de compra">
+      <li className="step-done"><span>1</span>Carrito</li><li className="step-on"><span>2</span>Envío y pago</li><li><span>3</span>Confirmación</li>
+    </ol>
+  <form onSubmit={submit}><div className="two-col">
     <div>
       <div className="panel" style={{ marginBottom:20 }}><h3>Datos de envío</h3>
         <div className="form-grid">

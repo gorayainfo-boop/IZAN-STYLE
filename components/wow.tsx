@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { PRODUCTS, formatCOP, px } from "@/data/products";
-import { productOf, stockOf, useStore } from "@/lib/store";
+import { Category, PRODUCTS, formatCOP, px } from "@/data/products";
+import { flyToCart, productOf, stockOf, useStore } from "@/lib/store";
 import { ProductArt, ProductGrid, Reveal, SectionTitle } from "./ui";
 
 /* ---------- Quick view modal ---------- */
@@ -42,7 +42,7 @@ export function QuickView() {
               <button onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span>{qty}</span>
               <button onClick={() => setQty(qty + 1)}>+</button></div>
             <button className="btn btn-dark" disabled={stock === 0} style={stock === 0 ? { opacity: .45 } : undefined}
-              onClick={() => addToCart(p, size, qty)}>{stock === 0 ? "Agotado" : "Agregar al carrito"}</button>
+              onClick={(e) => { flyToCart(e, p.image); addToCart(p, size, qty); }}>{stock === 0 ? "Agotado" : "Agregar al carrito"}</button>
             <button className="btn btn-ghost" aria-label="Favorito" onClick={() => toggleWish(p.id)}>
               {wishlist.includes(p.id) ? "♥" : "♡"}</button>
           </div>
@@ -172,6 +172,94 @@ export function SocialGallery() {
         <span className="ig-hover">♥ {1200 + i * 347} · Ver look</span>
       </div></Reveal>))}
     </div>
+  </section>;
+}
+
+
+/* ---------- Ultimate: interactive Shop the Look builder ---------- */
+export function ShopTheLook() {
+  const { addManyToCart } = useStore();
+  const groups: { label: string; category: Category }[] = [
+    { label: "1 · Arriba", category: "camisetas" },
+    { label: "2 · Abajo", category: "pantalones" },
+    { label: "3 · Capa final", category: "jackets" },
+  ];
+  const options = groups.map((g) => PRODUCTS.filter((p) => p.category === g.category && stockOf(p) > 0).slice(0, 4));
+  const [picked, setPicked] = useState([0, 0, 0]);
+  const chosen = options.map((list, i) => list[picked[i]]).filter(Boolean);
+  const total = chosen.reduce((sum, p) => sum + p.price, 0);
+  const compare = chosen.reduce((sum, p) => sum + (p.compareAt || p.price), 0);
+  return <section id="shop-the-look" className="section wrap ultimate-look" aria-labelledby="shop-look-title">
+    <SectionTitle kicker="Ultimate · Arma tu fit" title="Shop the look" href="/tienda" />
+    <div className="look-builder">
+      <div className="look-builder-media">
+        <AnimatePresence mode="popLayout">
+          {chosen.map((p, i) => (
+            <motion.img key={p.id} src={p.image} alt={p.name} loading="lazy"
+              initial={{ opacity: 0, x: 36, rotate: i - 1 }} animate={{ opacity: 1, x: 0, rotate: (i - 1) * 2 }}
+              exit={{ opacity: 0, x: -24 }} transition={{ duration: .45, delay: i * .05 }} />
+          ))}
+        </AnimatePresence>
+        <span className="look-builder-tag">3 piezas · 1 look</span>
+      </div>
+      <div className="look-builder-panel">
+        {groups.map((g, gi) => (
+          <fieldset key={g.category} className="look-choice">
+            <legend>{g.label}</legend>
+            <div>{options[gi].map((p, i) => (
+              <button key={p.id} type="button" aria-pressed={picked[gi] === i}
+                className={picked[gi] === i ? "look-option look-option-on" : "look-option"}
+                onClick={() => setPicked((v) => v.map((x, j) => j === gi ? i : x))}>
+                <img src={p.image} alt="" loading="lazy" />
+                <span>{p.name.split("–")[1]?.trim() || p.name}<b>{formatCOP(p.price)}</b></span>
+              </button>))}
+            </div>
+          </fieldset>
+        ))}
+        <div className="look-total">
+          <span>Total del look {compare > total && <s>{formatCOP(compare)}</s>}</span>
+          <b>{formatCOP(total)}</b>
+        </div>
+        <p className="look-note">{total >= 250000 ? "✓ Este look ya tiene envío gratis" : `Te faltan ${formatCOP(250000 - total)} para envío gratis`} · IZAN20 aplica en checkout</p>
+        <button className="btn btn-dark btn-block" onClick={(e) => { flyToCart(e, chosen[0].image); addManyToCart(chosen.map((p) => ({ p, size: p.sizes.includes("M") ? "M" : p.sizes[0] }))); }}>
+          Agregar look completo
+        </button>
+      </div>
+    </div>
+  </section>;
+}
+
+/* ---------- Ultimate: fit finder ---------- */
+export function FitFinder() {
+  const [height, setHeight] = useState("170-180");
+  const [fit, setFit] = useState("relajado");
+  const [done, setDone] = useState(false);
+  const size = height === "160-170" ? (fit === "oversize" ? "M" : "S")
+    : height === "170-180" ? (fit === "oversize" ? "L" : "M") : (fit === "oversize" ? "XL" : "L");
+  return <section id="fit-finder" className="wrap fit-finder" aria-labelledby="fit-finder-title">
+    <Reveal><div className="fit-finder-card">
+      <div>
+        <p className="kicker">Fit Finder</p>
+        <h2 id="fit-finder-title">Tu talla, sin adivinar</h2>
+        <p>Dos respuestas y te recomendamos la talla ideal para el corte heavyweight IZAN.</p>
+      </div>
+      <div className="fit-controls">
+        <label>Altura
+          <select value={height} onChange={(e) => { setHeight(e.target.value); setDone(false); }}>
+            <option value="160-170">160–170 cm</option><option value="170-180">170–180 cm</option><option value="180+">180+ cm</option>
+          </select></label>
+        <label>Fit deseado
+          <select value={fit} onChange={(e) => { setFit(e.target.value); setDone(false); }}>
+            <option value="relajado">Relajado</option><option value="oversize">Extra oversize</option>
+          </select></label>
+        <button className="btn btn-light" onClick={() => setDone(true)}>Encontrar mi talla</button>
+      </div>
+      <AnimatePresence>{done && (
+        <motion.p className="fit-result" role="status" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+          Tu talla recomendada es <b>{size}</b>. <Link href="/tienda">Comprar en {size} →</Link>
+        </motion.p>)}
+      </AnimatePresence>
+    </div></Reveal>
   </section>;
 }
 

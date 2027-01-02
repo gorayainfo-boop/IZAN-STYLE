@@ -3,7 +3,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { FormEvent, useEffect, useState } from "react";
 import { Product, PRODUCTS, formatCOP } from "@/data/products";
-import { stockOf, useStore } from "@/lib/store";
+import { flyToCart, stockOf, useStore } from "@/lib/store";
 import { ProductArt, ProductGrid, Reveal, SectionTitle } from "./ui";
 import { RecentlyViewed } from "./wow";
 interface Review { name: string; stars: number; text: string }
@@ -46,7 +46,7 @@ export function ProductView({ p }: { p: Product }) {
           <button onClick={() => setQty(Math.max(1, qty - 1))}>−</button><span>{qty}</span>
           <button onClick={() => setQty(qty + 1)}>+</button></div>
         <div className="buy-row">
-          <button className="btn btn-dark" disabled={stock === 0} style={stock === 0 ? { opacity: .45 } : undefined} onClick={() => addToCart(p, size, qty)}>{stock === 0 ? "Agotado" : "Agregar al carrito"}</button>
+          <button className="btn btn-dark" disabled={stock === 0} style={stock === 0 ? { opacity: .45 } : undefined} onClick={(e) => { flyToCart(e, p.image); addToCart(p, size, qty); }}>{stock === 0 ? "Agotado" : "Agregar al carrito"}</button>
           <button className="btn btn-ghost" onClick={() => toggleWish(p.id)}>{wishlist.includes(p.id) ? "♥ En favoritos" : "♡ Favorito"}</button>
         </div>
         <div className="meta-list">
@@ -78,7 +78,7 @@ export function ProductView({ p }: { p: Product }) {
     <div className="sticky-buy">
       <div><b>{p.name}</b><span>{formatCOP(p.price)} · Talla {size}</span></div>
       <button className="btn btn-light" disabled={stock === 0} style={stock === 0 ? { opacity: .45 } : undefined}
-        onClick={() => addToCart(p, size, qty)}>{stock === 0 ? "Agotado" : "Agregar"}</button>
+        onClick={(e) => { flyToCart(e, p.image); addToCart(p, size, qty); }}>{stock === 0 ? "Agotado" : "Agregar"}</button>
     </div>
     <section className="section wrap" style={{ paddingTop: 0 }}>
       <SectionTitle kicker="Completa el look" title="También te puede gustar" href={`/categoria/${p.category}`} />

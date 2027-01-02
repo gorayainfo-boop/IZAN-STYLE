@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { FormEvent, useEffect, useState } from "react";
-import { useStore, productOf } from "@/lib/store";
+import { flyToCart, productOf, stockOf, useStore } from "@/lib/store";
 import { CATEGORIES, formatCOP, PRODUCTS } from "@/data/products";
 import { ProductArt } from "./ui";
 
@@ -27,7 +27,8 @@ export function Header() {
     const t = setInterval(() => setAnn((a) => (a + 1) % ANNOUNCE.length), 3600);
     return () => { window.removeEventListener("scroll", on); clearInterval(t); };
   }, []);
-  const results = q.trim() ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(q.toLowerCase())).slice(0, 6) : [];
+  const needle = q.trim().toLowerCase();
+  const results = needle ? PRODUCTS.filter((p) => [p.name, p.category, p.tag || "", p.weight || "", ...p.colors].join(" ").toLowerCase().includes(needle)).slice(0, 6) : [];
   const submit = (e: FormEvent) => { e.preventDefault(); setSearch(false); router.push(`/tienda?q=${encodeURIComponent(q)}`); };
   const megaCat = CATEGORIES.find((c) => c.slug === mega);
   const megaItems = mega ? PRODUCTS.filter((p) => p.category === mega).slice(0, 4) : [];
@@ -56,7 +57,7 @@ export function Header() {
         <button className="icon-btn" aria-label="Buscar" onClick={() => setSearch(!search)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
         <Link className="icon-btn hide-sm" aria-label="Cuenta" href="/cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></Link>
         <Link className="icon-btn" aria-label="Favoritos" href="/favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M12 20.5 4.7 13.2a4.9 4.9 0 0 1 7-6.9l.3.3.3-.3a4.9 4.9 0 0 1 7 6.9Z"/></svg>{wishlist.length > 0 && <em>{wishlist.length}</em>}</Link>
-        <button className="icon-btn" aria-label="Carrito" onClick={() => setCartOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        <button id="cart-button" className="icon-btn" aria-label="Carrito" onClick={() => setCartOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
           <AnimatePresence>{cartCount > 0 && (
             <motion.em key={cartCount} initial={{ scale: .4 }} animate={{ scale: [1.5, 1] }} exit={{ scale: 0 }}>{cartCount}</motion.em>)}
           </AnimatePresence></button>
@@ -96,8 +97,11 @@ export function Header() {
   </>;
 }
 export function CartDrawer() {
-  const { cart, cartOpen, setCartOpen, setQty, removeFromCart, cartTotal } = useStore();
+  const { cart, cartOpen, setCartOpen, setQty, removeFromCart, cartTotal, addToCart } = useStore();
   const FREE = 250000; const pct = Math.min(100, (cartTotal / FREE) * 100);
+  const inCart = new Set(cart.map((i) => i.productId));
+  const upsells = PRODUCTS.filter((p) => !inCart.has(p.id) && stockOf(p) > 0 && (p.bestSeller || p.compareAt)).slice(0, 3);
+  const savings = cart.reduce((sum, i) => { const p = productOf(i.productId); return sum + Math.max(0, (p.compareAt || p.price) - p.price) * i.qty; }, 0);
   return <AnimatePresence>{cartOpen && <>
     <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCartOpen(false)} />
     <motion.aside className="drawer" initial={{ x: "105%" }} animate={{ x: 0 }} exit={{ x: "105%" }} transition={{ type: "spring", damping: 30, stiffness: 260 }}>
@@ -116,8 +120,17 @@ export function CartDrawer() {
             </div>
             <div className="drawer-price"><b>{formatCOP(p.price * i.qty)}</b><button onClick={() => removeFromCart(i.productId, i.size)}>Quitar</button></div>
           </motion.div>); })}
+        {upsells.length > 0 && <div className="cart-upsell">
+          <h4>Completa tu pedido</h4>
+          {upsells.map((p) => <div className="upsell-row" key={p.id}>
+            <div className="upsell-thumb"><ProductArt p={p} /></div>
+            <div><b>{p.name}</b><span>{formatCOP(p.price)}{p.compareAt && <s> {formatCOP(p.compareAt)}</s>}</span></div>
+            <button type="button" aria-label={`Agregar ${p.name}`} onClick={(e) => { flyToCart(e, p.image); addToCart(p, p.sizes.includes("M") ? "M" : p.sizes[0]); }}>+ Agregar</button>
+          </div>)}
+        </div>}
         </div>
         <div className="drawer-foot">
+          {savings > 0 && <p className="drawer-savings"><span>Ya estás ahorrando</span><b>-{formatCOP(savings)}</b></p>}
           <p><span>Subtotal</span><b>{formatCOP(cartTotal)}</b></p>
           <Link className="btn btn-dark btn-block" href="/checkout" onClick={() => setCartOpen(false)}>Finalizar compra</Link>
           <Link className="btn btn-ghost btn-block" href="/carrito" onClick={() => setCartOpen(false)}>Ver carrito</Link>

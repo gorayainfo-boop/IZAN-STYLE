@@ -3,7 +3,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
 import { Product, formatCOP } from "@/data/products";
-import { stockOf, useStore } from "@/lib/store";
+import { flyToCart, stockOf, useStore } from "@/lib/store";
 
 export const fadeUp = { hidden: { opacity: 0, y: 36 }, show: (i: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.65, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as const } }) };
 export function Reveal({ children, i = 0, className }: { children: ReactNode; i?: number; className?: string }) {
@@ -48,7 +48,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
         {off > 0 && stock > 0 && <span className="badge badge-off">-{off}%</span>}
       </Link>
       <button className="quick-view-btn" onClick={() => setQuickView(p)}>👁 Vista rápida</button>
-      <button className={`wish ${wished ? "wish-on" : ""}`} aria-label="Favorito" onClick={() => toggleWish(p.id)}>{wished ? "♥" : "♡"}</button>
+      <button className={`wish ${wished ? "wish-on" : ""}`} aria-label={wished ? "Quitar de favoritos" : "Agregar a favoritos"} aria-pressed={wished} onClick={() => toggleWish(p.id)}>{wished ? "♥" : "♡"}</button>
       </div>
       <div className="card-body">
         <p className="sizes">{p.sizes.join("  ")}</p>
@@ -59,7 +59,7 @@ export function ProductCard({ p, i = 0 }: { p: Product; i?: number }) {
         <p className="price">{formatCOP(p.price)} {p.compareAt && <s>{formatCOP(p.compareAt)}</s>}</p>
         {stock === 0
           ? <button className="btn btn-ghost btn-block quick-add" onClick={() => setQuickView(p)}>Avísame</button>
-          : <button className="btn btn-dark btn-block quick-add" onClick={() => addToCart(p, p.sizes.includes("M") ? "M" : p.sizes[0])}>Agregar<span className="hide-sm">&nbsp;al carrito</span></button>}
+          : <button className="btn btn-dark btn-block quick-add" onClick={(e) => { flyToCart(e, p.image); addToCart(p, p.sizes.includes("M") ? "M" : p.sizes[0]); }}>Agregar<span className="hide-sm">&nbsp;al carrito</span></button>}
       </div>
     </motion.article>
   );

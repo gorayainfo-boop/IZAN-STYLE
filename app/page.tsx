@@ -1,12 +1,18 @@
 "use client";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { PRODUCTS, byCategory, CATEGORIES, JOURNAL, FAQS, SCENE, px } from "@/data/products";
 import { Reveal, SectionTitle, ProductGrid, Marquee } from "@/components/ui";
 import { FaqList } from "@/components/faq";
-import { RecentlyViewed, SaleBanner, SocialGallery, StatsBand, Testimonials } from "@/components/wow";
+import { FitFinder, RecentlyViewed, SaleBanner, ShopTheLook, SocialGallery, StatsBand, Testimonials } from "@/components/wow";
 
+const HERO_SLIDES = [
+  { img: "/models/tee-black.jpg", kicker: "Nueva colección · HeavyWeight", title: <>Viste pesado.<br /><span>Muévete</span> ligero.</>, copy: "Streetwear de alto gramaje confeccionado para acompañarte con estilo y comodidad. 20% OFF con el código IZAN20.", href: "/tienda", cta: "Compra ahora" },
+  { img: "/models/track-black.jpg", kicker: "Track Jacket 1980 · Edición limitada", title: <>Retro por fuera.<br /><span>Ultimate</span> por dentro.</>, copy: "La silueta clásica vuelve en tela técnica premium, corte relajado y acabado de lujo.", href: "/categoria/jackets", cta: "Ver jackets" },
+  { img: "/models/hoodie-lilac.jpg", kicker: "Hoodies oversize · 400g", title: <>Suave, grueso,<br /><span>imposible</span> de ignorar.</>, copy: "Felpa pesada, capucha estructurada y caída perfecta para todos los días.", href: "/categoria/hoodies", cta: "Ver hoodies" },
+  { img: "/models/puffer-cream.jpg", kicker: "Super Premium · 310g+", title: <>El drop que<br /><span>todos</span> miran.</>, copy: "Capas premium, envío gratis desde $250.000 y 15 días para cambios sin complicaciones.", href: "/ofertas", cta: "Comprar ofertas" },
+];
 const TILE_IMGS = ["/models/tee-black.jpg", "/models/hoodie-black.jpg", "/models/sweatpants-grey.jpg", "/models/track-black.jpg", "/models/tee-white.jpg"];
 export default function Home() {
   const heroRef = useRef(null);
@@ -15,20 +21,32 @@ export default function Home() {
   const nuevo = PRODUCTS.filter((p) => p.isNew).slice(0, 8);
   const favoritos = PRODUCTS.filter((p) => p.bestSeller).slice(0, 4);
   const ofertas = PRODUCTS.filter((p) => p.compareAt).slice(0, 4);
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setSlide((v) => (v + 1) % HERO_SLIDES.length), 5200);
+    return () => clearInterval(t);
+  }, [paused]);
+  const hero = HERO_SLIDES[slide];
   return <>
-    <section className="hero" ref={heroRef}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="hero-img" src={px(SCENE.hero, 1600)} alt="Streetwear IZAN" />
+    <section className="hero hero-ultimate" ref={heroRef} aria-roledescription="carrusel" aria-label="Colección destacada IZAN"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      {HERO_SLIDES.map((item, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={item.img} className={`hero-img hero-slide-img ${slide === i ? "hero-slide-on" : ""}`}
+          src={item.img} alt={slide === i ? "Modelo IZAN con streetwear heavyweight" : ""} aria-hidden={slide !== i}
+          loading={i === 0 ? "eager" : "lazy"} />
+      ))}
       <div className="hero-blob" style={{ width: 460, height: 460, background: "#c8102e", top: -120, right: "8%" }} />
       <div className="hero-blob" style={{ width: 380, height: 380, background: "#3b5bff", bottom: -140, left: "4%", animationDelay: "1.4s" }} />
       <motion.div className="hero-inner" style={{ y }}>
-        <motion.p className="kicker" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 }}>Nueva colección · HeavyWeight</motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 44 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .2 }}>
-          Viste pesado.<br /><span>Muévete</span> ligero.</motion.h1>
-        <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .4 }}>
-          Streetwear de alto gramaje confeccionado para acompañarte con estilo y comodidad. 20% OFF con el código IZAN20.</motion.p>
+        <AnimatePresence mode="wait"><motion.p key={`k-${slide}`} className="kicker" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .45 }}>{hero.kicker}</motion.p></AnimatePresence>
+        <AnimatePresence mode="wait"><motion.div key={`copy-${slide}`} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: .55, ease: [0.22, 1, 0.36, 1] }}>
+          <h1>{hero.title}</h1><p>{hero.copy}</p>
+        </motion.div></AnimatePresence>
         <motion.div className="hero-ctas" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .55 }}>
-          <Link className="btn btn-light" href="/tienda">Compra ahora</Link>
+          <Link className="btn btn-light" href={hero.href}>{hero.cta}</Link>
           <Link className="btn btn-ghost" style={{ color: "#fff", borderColor: "#fff" }} href="/colecciones">Ver colecciones</Link>
         </motion.div>
         <motion.div className="hero-stats" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }}>
@@ -36,6 +54,17 @@ export default function Home() {
           <div><b>15 días</b><span>Para cambios</span></div><div><b>4.8★</b><span>Clientes felices</span></div>
         </motion.div>
       </motion.div>
+      <div className="hero-controls" aria-label="Controles del carrusel">
+        <button type="button" aria-label="Anterior" onClick={() => setSlide((slide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}>←</button>
+        <div className="hero-progress">{HERO_SLIDES.map((_, i) => (
+          <button key={i} type="button" aria-label={`Ir a la imagen ${i + 1}`} aria-current={slide === i}
+            className={slide === i ? "hero-dot hero-dot-on" : "hero-dot"} onClick={() => setSlide(i)}>
+            {slide === i && !paused && <motion.span key={slide} initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 5.2, ease: "linear" }} />}
+          </button>))}
+        </div>
+        <span className="hero-count">0{slide + 1} / 0{HERO_SLIDES.length}</span>
+        <button type="button" aria-label="Siguiente" onClick={() => setSlide((slide + 1) % HERO_SLIDES.length)}>→</button>
+      </div>
     </section>
 
     <Marquee items={["ENVÍO GRATIS DESDE $250.000", "20% OFF · IZAN20", "15 DÍAS PARA CAMBIOS", "PAGO CONTRA ENTREGA"]} />
@@ -70,6 +99,8 @@ export default function Home() {
       <ProductGrid items={nuevo} />
     </section>
 
+    <ShopTheLook />
+
     <SaleBanner />
 
     <section className="section wrap">
@@ -98,6 +129,8 @@ export default function Home() {
     </section>
 
     <StatsBand />
+
+    <FitFinder />
 
     <section className="wrap banner-section"><Reveal><div className="banner">
       {/* eslint-disable-next-line @next/next/no-img-element */}
